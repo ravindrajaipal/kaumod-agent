@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaumod"
+version = "1.0.69"
+description = "KAUMOD — Autonomous Cognitive Execution Engine (pure Python standard library)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["ai-agent", "orchestrator", "bm25", "dag", "scientific-computing", "sandbox", "zero-dependency"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+
+[project.scripts]
+kaumod = "apex_standalone:main"
+apex = "apex_standalone:main"
+kaumod-ui = "apex_core.ui.server:start_ui_server"
+
+[tool.setuptools]
+py-modules = ["apex_standalone"]
+
+[tool.setuptools.packages.find]
+include = ["apex_core*"]
+
+[tool.setuptools.package-data]
+"apex_core" = ["version.json"]
+"apex_core.ui" = ["index.html"]
