@@ -101,6 +101,18 @@ class ApexHTTPHandler(_legacy.ApexHTTPHandler):
         if not self._is_same_origin():
             self.send_error(403, "Cross-origin request blocked")
             return
+        # Validate framing before media type so malformed lengths return HTTP 400.
+        try:
+            content_length = int(self.headers.get("Content-Length", 0))
+        except (TypeError, ValueError):
+            self.send_error(400, "Invalid Content-Length")
+            return
+        if content_length < 0:
+            self.send_error(400, "Invalid Content-Length: must be non-negative")
+            return
+        if content_length > _legacy.MAX_BODY_BYTES:
+            self.send_error(413, "Payload Too Large: Max body size is 1 MiB")
+            return
         content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
         if content_type != "application/json":
             self.send_error(415, "Content-Type must be application/json")
