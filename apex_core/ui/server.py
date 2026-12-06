@@ -6,6 +6,11 @@ import json
 import os
 import threading
 import urllib.parse
+import sys
+
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
 
 import kaumod_legacy_server as _legacy
 
