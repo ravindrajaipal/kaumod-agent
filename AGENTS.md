@@ -4,7 +4,7 @@ Read this before modifying `apex_core/` or `apex_standalone.py`.
 
 ## Core Invariants
 1. **100% Core <-> Standalone Parity**: Every public capability, security guardrail, and `_FAST_OP_HANDLERS` entry in `apex_core/` must remain in parity with `apex_standalone.py`.
-2. **Zero External Dependencies**: Only Python 3.8+ standard library modules are allowed in runtime code.
+2. **Zero External Dependencies**: Only Python 3.10+ standard library modules are allowed in runtime code.
 3. **Code-Enforced Safety**: Security controls (AST sandbox, LFI path jail, SSRF private-IP blocklist, HTTP payload/path guards) live in code — see `docs/agent-risks.md`.
 
 ## Required Verification Before Merging

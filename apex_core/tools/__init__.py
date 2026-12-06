@@ -4,7 +4,7 @@ Keep tool construction centralized here so all runtime entry points share the
 same registry and tool instances.
 """
 
-from .base import BaseTool, ToolRegistry
+from .base import BaseTool, ToolRegistry, REGISTRY
 from .code_runner import CodeRunnerTool
 from .system_tools import (
     AppLauncherTool,
@@ -20,7 +20,6 @@ from .system_tools import (
     WebBrowseTool,
 )
 
-REGISTRY = ToolRegistry()
 
 for _tool_type in (
     CodeRunnerTool,

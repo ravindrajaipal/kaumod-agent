@@ -5,7 +5,7 @@
 **Zero-dependency, pure Python standard-library AI agent framework (`apex_core` + `apex_standalone.py`).**
 
 [![Version](https://img.shields.io/badge/version-1.0.69%20(Kaumod)-2563EB?style=for-the-badge)](CHANGELOG.md)
-[![Python](https://img.shields.io/badge/python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
 [![Dependencies](https://img.shields.io/badge/dependencies-0%20external-16A34A?style=for-the-badge)](pyproject.toml)
 [![Tests](https://img.shields.io/badge/unit%20tests-3%2C656%20passing-16A34A?style=for-the-badge)](apex_core/benchmarks/security_audit_test.py)
 [![Evals](https://img.shields.io/badge/evals-20%2F20%20passing-0D9488?style=for-the-badge)](evals/kaumod_eval.py)
@@ -47,7 +47,7 @@ python3 apex_standalone.py   # interactive shell
 
 ### 2. Install as a Python Package
 ```bash
-pip install --no-build-isolation --no-deps -e .
+pip install --no-deps -e .
 
 kaumod --version
 kaumod --command "calculate mass energy"
@@ -114,7 +114,7 @@ All safety guardrails are enforced **in Python code**, not solely in prompts. Se
 
 ## Verification & Benchmarks
 
-Run the full local verification suite (also automated via [GitHub Actions](.github/workflows/ci.yml) across Python 3.9–3.12):
+Run the full local verification suite (also automated via [GitHub Actions](.github/workflows/ci.yml) across Python 3.10–3.12):
 
 ```bash
 python3 -m unittest apex_core/benchmarks/security_audit_test.py   # 3,656 unit & security tests

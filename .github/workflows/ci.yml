@@ -31,7 +31,7 @@ jobs:
         run: python -m compileall -q apex_core apex_standalone.py evals
 
       - name: Install package without runtime dependencies
-        run: python -m pip install --no-deps --no-build-isolation -e .
+        run: python -m pip install --no-deps -e .
 
       - name: Run security and regression tests
         run: python -m unittest apex_core.benchmarks.security_audit_test
