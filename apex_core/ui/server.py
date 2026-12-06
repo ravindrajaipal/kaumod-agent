@@ -1,6 +1,8 @@
 """Loopback-only KAUMOD dashboard wrapper with same-origin request guards."""
 
 import ipaddress
+import io
+import json
 import os
 import threading
 import urllib.parse
@@ -113,10 +115,22 @@ class ApexHTTPHandler(_legacy.ApexHTTPHandler):
         if content_length > _legacy.MAX_BODY_BYTES:
             self.send_error(413, "Payload Too Large: Max body size is 1 MiB")
             return
+        # Validate the JSON object before media type for consistent HTTP 400 errors.
+        try:
+            raw_body = self.rfile.read(content_length) if content_length else b"{}"
+            payload = json.loads(raw_body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
+            self.send_error(400, "Malformed UTF-8 JSON payload")
+            return
+        if not isinstance(payload, dict):
+            self.send_error(400, "JSON payload must be an object")
+            return
         content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
         if content_type != "application/json":
             self.send_error(415, "Content-Type must be application/json")
             return
+        # The legacy handler parses the request itself; restore the consumed bytes.
+        self.rfile = io.BytesIO(raw_body)
         with _REQUEST_LOCK:
             super().do_POST()
 
