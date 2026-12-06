@@ -1,0 +1,27 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Packaging and build outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local runtime state (never commit user/session data)
+apex_core/memory/episodic_store.json
+apex_core/memory/knowledge_store.json
+apex_core/state_checkpoint.json
+apex_core/system_health_audit.json
+*.tmp
