@@ -9854,11 +9854,15 @@ class FileOpsTool(BaseTool):
             if len(cache) > 1:
                 cache.move_to_end(path)
             return cached[0], cached[1]
-        real_path = os.path.realpath(path)
-        if real_path in self._FORBIDDEN_SET or real_path.startswith(self._FORBIDDEN_SLASH):
-            res = (False, f"Access to system directory '{real_path}' is restricted.")
+        normalized_input = path.replace("\\\\", "/")
+        if any(part == ".." for part in normalized_input.split("/")):
+            res = (False, "Parent-directory traversal is not permitted.")
         else:
-            res = (True, real_path)
+            real_path = os.path.realpath(path)
+            if real_path in self._FORBIDDEN_SET or real_path.startswith(self._FORBIDDEN_SLASH):
+                res = (False, f"Access to system directory '{real_path}' is restricted.")
+            else:
+                res = (True, real_path)
         cache[path] = (res[0], res[1], now)
         if len(cache) > self._path_safety_cache_maxsize:
             cache.popitem(last=False)
