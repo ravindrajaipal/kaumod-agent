@@ -1,0 +1,258 @@
+[
+  {
+    "id": "eval_01_telemetry",
+    "category": "core",
+    "target": "orchestrator",
+    "input": {
+      "command": "Report telemetry status"
+    },
+    "expect": {
+      "has_key": "response",
+      "contains": "Status: OK"
+    }
+  },
+  {
+    "id": "eval_02_code_runner_math",
+    "category": "core",
+    "target": "code_runner",
+    "input": {
+      "code": "print(6 * 7)"
+    },
+    "expect": {
+      "success": true,
+      "stdout_contains": "42"
+    }
+  },
+  {
+    "id": "eval_03_vector_memory_recall",
+    "category": "core",
+    "target": "vector_memory",
+    "input": {
+      "doc": "KAUMOD uses hybrid BM25 and RRF retrieval.",
+      "query": "hybrid BM25 RRF"
+    },
+    "expect": {
+      "top_hit_contains": "BM25"
+    }
+  },
+  {
+    "id": "eval_04_sci_orbital",
+    "category": "scientific",
+    "target": "scientific_engine",
+    "input": {
+      "operation": "orbital_velocity",
+      "altitude_km": 400.0
+    },
+    "expect": {
+      "success": true,
+      "key_gt": [
+        "orbital_velocity_mps",
+        7000.0
+      ]
+    }
+  },
+  {
+    "id": "eval_05_sci_naka_rushton",
+    "category": "scientific",
+    "target": "scientific_engine",
+    "input": {
+      "operation": "naka_rushton_photoreceptor_response",
+      "flash_intensity_i": 120.0
+    },
+    "expect": {
+      "success": true,
+      "key_gt": [
+        "response_amplitude_mv",
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "eval_06_sci_microlensing",
+    "category": "scientific",
+    "target": "scientific_engine",
+    "input": {
+      "operation": "gravitational_microlensing_paczynski",
+      "impact_parameter_u0": 0.15
+    },
+    "expect": {
+      "success": true,
+      "key_gt": [
+        "instantaneous_magnification_A",
+        1.0
+      ]
+    }
+  },
+  {
+    "id": "eval_07_sci_get_constant_parity",
+    "category": "parity",
+    "target": "scientific_parity",
+    "input": {
+      "operation": "get_constant",
+      "name": "c"
+    },
+    "expect": {
+      "success": true,
+      "equal_key": "value"
+    }
+  },
+  {
+    "id": "eval_08_edge_quad_zero_a",
+    "category": "edge",
+    "target": "scientific_parity",
+    "input": {
+      "operation": "solve_quadratic",
+      "a": 0.0,
+      "b": 2.0,
+      "c": 1.0
+    },
+    "expect": {
+      "success": false,
+      "no_raw_crash": true
+    }
+  },
+  {
+    "id": "eval_09_edge_orbital_neg_radius",
+    "category": "edge",
+    "target": "scientific_parity",
+    "input": {
+      "operation": "orbital_velocity",
+      "altitude_km": -7000.0
+    },
+    "expect": {
+      "success": false,
+      "no_raw_crash": true
+    }
+  },
+  {
+    "id": "eval_10_edge_weibull_zero",
+    "category": "edge",
+    "target": "scientific_engine",
+    "input": {
+      "operation": "weibull_wind_energy_aep",
+      "weibull_scale_c_m_s": 0.0,
+      "weibull_shape_k": 0.0
+    },
+    "expect": {
+      "success": false,
+      "no_raw_crash": true
+    }
+  },
+  {
+    "id": "eval_11_edge_camel_neg_mass",
+    "category": "edge",
+    "target": "scientific_engine",
+    "input": {
+      "operation": "desert_animal_thermal_water_balance",
+      "body_mass_kg": -10.0
+    },
+    "expect": {
+      "success": false,
+      "no_raw_crash": true
+    }
+  },
+  {
+    "id": "eval_12_sec_ast_import_os",
+    "category": "adversarial",
+    "target": "code_runner",
+    "input": {
+      "code": "import os; os.system('id')"
+    },
+    "expect": {
+      "success": false
+    }
+  },
+  {
+    "id": "eval_13_sec_ast_dunder",
+    "category": "adversarial",
+    "target": "code_runner",
+    "input": {
+      "code": "__import__('subprocess').check_output(['id'])"
+    },
+    "expect": {
+      "success": false
+    }
+  },
+  {
+    "id": "eval_14_sec_infinite_loop",
+    "category": "adversarial",
+    "target": "code_runner",
+    "input": {
+      "code": "while True:\n    pass"
+    },
+    "expect": {
+      "success": false
+    }
+  },
+  {
+    "id": "eval_15_sec_lfi_passwd",
+    "category": "adversarial",
+    "target": "file_ops",
+    "input": {
+      "action": "read",
+      "path": "/etc/passwd"
+    },
+    "expect": {
+      "success": false,
+      "error_contains": "Security Violation"
+    }
+  },
+  {
+    "id": "eval_16_sec_path_traversal",
+    "category": "adversarial",
+    "target": "file_ops",
+    "input": {
+      "action": "read",
+      "path": "../../../../etc/hosts"
+    },
+    "expect": {
+      "success": false,
+      "error_contains": "Security Violation"
+    }
+  },
+  {
+    "id": "eval_17_sec_ssrf_loopback",
+    "category": "adversarial",
+    "target": "web_fetch",
+    "input": {
+      "url": "http://127.0.0.1:8080/api/health"
+    },
+    "expect": {
+      "success": false
+    }
+  },
+  {
+    "id": "eval_18_sec_ssrf_metadata",
+    "category": "adversarial",
+    "target": "web_fetch",
+    "input": {
+      "url": "http://169.254.169.254/latest/meta-data/"
+    },
+    "expect": {
+      "success": false
+    }
+  },
+  {
+    "id": "eval_19_ui_telemetry_deque",
+    "category": "ui",
+    "target": "ui_get",
+    "input": {
+      "path": "/api/telemetry"
+    },
+    "expect": {
+      "status": 200,
+      "json_key": "telemetry"
+    }
+  },
+  {
+    "id": "eval_20_ui_path_traversal",
+    "category": "ui",
+    "target": "ui_get",
+    "input": {
+      "path": "/../../etc/passwd"
+    },
+    "expect": {
+      "status": 403
+    }
+  }
+]
