@@ -9854,7 +9854,7 @@ class FileOpsTool(BaseTool):
             if len(cache) > 1:
                 cache.move_to_end(path)
             return cached[0], cached[1]
-        normalized_input = path.replace("\\\\", "/")
+        normalized_input = path.replace("\\", "/")
         if any(part == ".." for part in normalized_input.split("/")):
             res = (False, "Parent-directory traversal is not permitted.")
         else:
