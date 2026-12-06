@@ -30,7 +30,7 @@ apex = "apex_standalone:main"
 kaumod-ui = "apex_core.ui.server:start_ui_server"
 
 [tool.setuptools]
-py-modules = ["apex_standalone"]
+py-modules = ["apex_standalone", "kaumod_legacy_server"]
 
 [tool.setuptools.packages.find]
 include = ["apex_core*"]

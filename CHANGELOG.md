@@ -1,5 +1,11 @@
 # Changelog
 
+## Maintenance hardening (2026-12-06)
+- Restored the modular `apex_core/`, `docs/`, `evals/`, and `.github/` directory layout in the repository without deleting the previously uploaded root-level files.
+- Restricted the local dashboard to loopback interfaces, blocked non-loopback Host/origin requests, removed wildcard CORS, required JSON command requests, and added request timeouts.
+- Added dedicated UI binding/origin regression tests and included them in CI.
+
+
 ## v1.0.69 (Kaumod) — 2026-12-06
 - Added O(1) `_FAST_OP_HANDLERS` dispatch for 6 bio-ecological, solar, aerodynamics, and astrophysics solvers (`157/157` Core <-> Standalone parity).
 - Fixed zero-division, math-domain, and negative-mass complex-number edge cases across `ScientificMathEngine` in both `apex_core` and `apex_standalone.py`.
